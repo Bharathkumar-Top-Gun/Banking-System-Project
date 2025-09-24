@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: user-service
+  profiles:
+    active: dev
+  security:
+    jwt:
+      secret: verySecretKeyChangeThisToEnvVar_ReplaceForProd
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
